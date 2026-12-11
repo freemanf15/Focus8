@@ -1,0 +1,21 @@
+# Dependencies and generated output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs and operating-system files
+*.log
+.DS_Store
+Thumbs.db
+~$*
+
+# Browser test output
+app/test-results/
+app/playwright-report/

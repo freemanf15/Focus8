@@ -1,0 +1,57 @@
+:root {
+  font-family: "Segoe UI", sans-serif;
+  color: #f4f3ee;
+  background: #08090b;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font-weight: 400;
+  --ink: #f4f3ee;
+  --muted: #b6b6b3;
+  --line: #4c4535;
+  --accent: #d9b86a;
+  --surface: #111316;
+  --gold: #d9b86a;
+  --gold-bright: #f4d68b;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(3, 4, 6, 0.3), rgba(3, 4, 6, 0.55)),
+      url("/textures/black-tailoring-satin.png") center / cover fixed;
+}
+button,
+input,
+textarea {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  color: inherit;
+  touch-action: manipulation;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #f4d68b;
+  outline-offset: 4px;
+}
+a {
+  color: inherit;
+}
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+::selection {
+  color: #111316;
+  background: #d9b86a;
+}
