@@ -1,4 +1,4 @@
-.site-header,
+﻿.site-header,
 main,
 footer {
   max-width: 1200px;
@@ -1025,15 +1025,19 @@ footer {
   font-size: 12px;
   margin-top: 16px;
 }
+.slot-copy .outcome-unanswered,
 .outcome-unanswered {
   color: #b6b6b3;
 }
+.slot-copy .outcome-moot,
 .outcome-moot {
   color: #9acbff;
 }
+.slot-copy .outcome-unresolved,
 .outcome-unresolved {
   color: #ff9a99;
 }
+.slot-copy .outcome-solved,
 .outcome-solved {
   color: #a3d7a5;
 }
