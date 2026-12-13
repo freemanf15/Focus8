@@ -17,5 +17,5 @@ Thumbs.db
 ~$*
 
 # Browser test output
-app/test-results/
+test-results/
 app/playwright-report/

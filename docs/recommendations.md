@@ -15,7 +15,7 @@ The following matching algorithm and seed content are prototype defaults impleme
 5. Randomly sample two different suggestions without replacement. Randomness affects assortment, not the relevance filter.
 6. Persist the displayed pair for that concern entry. Rerendering, navigation, and reload must not reshuffle it.
 7. On **Show other suggestions**, avoid the previous pair where enough alternatives exist. When the pool is exhausted, reuse is allowed. Keep the user's chosen action unchanged.
-8. Recompute candidates after an explicit concern-text update; keep the chosen action and let the user request a fresh pair. Scores determine automatic offering, not category matching.
+8. Recompute candidates after an explicit concern-text update; keep the chosen action and let the user request a fresh pair. Scores express urgency, not category matching. Following the December 13 Save/Suggest update, suggestions are offered only on an explicit Suggest request at any score.
 
 The library is a practical starting vocabulary, not an inference engine. If a match is unhelpful, the user can choose general suggestions or write an action. AI augmentation is another optional route.
 

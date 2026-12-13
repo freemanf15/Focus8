@@ -4,7 +4,7 @@
 
 Implement the behavior in [prototype-spec.md](prototype-spec.md), using [CONTEXT.md](../CONTEXT.md) for vocabulary. This plan sequences the work; the specification owns the product rules, and the recommendation and AI documents own their content and contracts.
 
-No application framework has been selected. Choose a small, maintainable web setup when implementation starts. Keep duty-day calculations, carry-forward, recommendation matching, persistence, and AI context construction separate from rendering so their behavior can be verified directly.
+The application uses React, TypeScript, Vite, plain CSS, and local browser storage. Keep duty-day calculations, carry-forward, recommendation matching, persistence, and AI context construction separate from rendering so their behavior can be verified directly.
 
 ## 1. Establish the daily board
 
@@ -61,3 +61,15 @@ Next: milestone 2. Persistence and duty-day reconciliation remain unimplemented 
 At the user's request, local board saving and offline installation were brought forward to support an away-from-computer phone test. This does not mark milestones 2-4 complete. The current version persists one eight-position board, has no automatic cutoff, and preserves it until the user clears it. Suggestions, actions, editable outcomes, daily transitions, and history remain outstanding.
 
 Versioned saving includes validation, visible failure feedback, unreadable-data backup without automatic overwrite, and confirmed deletion. The production PWA caches the shell, icons, and static fabric; updates require user action. GitHub Pages is configured for `/Focus8/`, with automated checks before deployment.
+
+## December 13, 2026 - Save, Suggest, overview, and history
+
+The user requested separate Save and Suggest actions. This overrides the original automatic suggestion offering for scores 6-10. A saved concern gets two keyword-matched, randomized built-in suggestions only on request. Choosing an option persists the action without changing urgency or outcome. The overview pairs each numbered concern with an indented chosen action and opens automatically once all eight actions are chosen.
+
+Milestone 2's library, matching, alternatives, custom actions, outcomes, and notes are implemented. The versioned storage now saves the full app record in `focus8.app.v2`; it migrates the earlier `focus8.board.v1` board without inventing prior dates. A separate key prevents an older open tab from overwriting the new-format history. Unreadable current data is not replaced by legacy data. Delete all data clears both formats.
+
+History and duty-day behavior are implemented: a bottom-of-page Archive / 30-day history link opens date selection and read-only entries; manual archiving retains the entry and releases the block; rollover snapshots the old board and carries only unfinished scores 6-10 in their existing positions. Carry-forward retains identity/action and prior outcome history, starts a fresh unanswered entry, and never fabricates missed-day reviews. Cutoff changes preserve the active boundary, then use the new cutoff for subsequent closing boundaries. The transitional duty day can be longer than 24 hours when changing midnight to 04:00.
+
+Migration assigns earlier undated field-test concerns to the current duty day; there is no reliable earlier history to reconstruct. Older history remains stored beyond the visible 30-day window. Domain and browser checks cover persistence, legacy migration, save failure/recovery/deletion, relevant pairs and alternatives, all-eight overview, manual replacement, midnight and overnight assignment, missed days, idempotence, cutoff changes, and daylight-saving boundaries. The offline production-build check also chooses and archives an action without a network.
+
+Remaining: guided priority check-ins, optional AI augmentation boundary, and a final full-prototype review. Live AI is not configured.

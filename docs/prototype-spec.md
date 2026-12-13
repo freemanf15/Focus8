@@ -31,7 +31,7 @@ Permit editing the concern, action, and urgency during the duty day. Record the 
 | 1–3 | Low priority | Muted urgency treatment; no automatic suggestions or next-day revisit. |
 | 4 | Neutral | Neutral urgency treatment; no automatic suggestions or next-day revisit. |
 | 5 | Watch list | Yellow urgency treatment; no automatic suggestions or next-day revisit. |
-| 6–10 | Needs attention | Orange through dark red urgency treatment; automatically offer built-in suggestions and include unfinished concerns in review. |
+| 6–10 | Needs attention | Orange through dark red urgency treatment; offer built-in suggestions when the user taps Suggest and include unfinished concerns in review. |
 
 Users may request built-in suggestions at any score. Scores are always assigned by the user.
 
@@ -40,6 +40,10 @@ Outcome colors are separate from urgency colors: unanswered = gray, moot = blue,
 Choosing an action does not mark a concern solved. An unanswered concern has no recorded outcome; unresolved means the user tried an action and reports that it did not fix the concern. An attempt that failed can be followed by another chosen action.
 
 ## Suggestions and action selection
+
+**Updated December 13, 2026:** select a numbered block, enter the concern and urgency, and tap **Save**. Saving does not generate or choose an action. Enable **Suggest** after saving; it offers exactly two relevant options at any urgency. Tap an option to save it as the chosen action. Keep Save and Suggest as separate buttons. If the concern or urgency has unsaved changes, require Save before requesting or choosing suggestions.
+
+The overview lists concerns in block order, numbered 1 through 8. Show the chosen action on an indented line beneath each concern, including before the board is full. When all eight concerns have chosen actions, bring the user to that overview. Put an **Archive / 30-day history** link at the very bottom of the page.
 
 Use the rules and initial content in [recommendations.md](recommendations.md). Match concern wording against a programmed library and draw two different, relevant suggestions at random. A concern about a subordinate should receive useful interpersonal or supervisory suggestions without requiring AI.
 
@@ -84,7 +88,7 @@ If nothing carries forward, the new board has eight empty slots. Keep carried co
 
 Persist boards, concerns, history, selected suggestions, and settings in the current browser. The implementation may use a versioned browser storage format; no account or sync service is required.
 
-The calendar exposes the past month. Prototype default: retain older local history until the user deletes it, while keeping the initial calendar navigation limited to the past month. Treat the calendar window as a display limit, not an automatic deletion rule.
+The calendar exposes the past 30 days. Prototype default: retain older local history until the user deletes it, while keeping the initial calendar navigation limited to the past month. Treat the calendar window as a display limit, not an automatic deletion rule.
 
 Historical views are read-only. Clearly distinguish a historical board from today. If saving fails, keep the current session usable and visibly report that changes have not been saved. Empty and unreadable-storage states should offer a clear recovery path; never silently overwrite unreadable data.
 
@@ -97,7 +101,7 @@ Built-in recommendations are required for the initial prototype. Contextual AI p
 ## Acceptance scenarios
 
 1. Enter eight concerns on a narrow phone viewport. A ninth requires explicitly archiving an existing concern; its history remains readable.
-2. Enter “I'm having a problem with my subordinate,” score it 7, and receive two relevant built-in suggestions without any network request. Choose an action and reload; the action and offered suggestions remain.
+2. Enter “I'm having a problem with my subordinate,” score it 7, tap Save and then Suggest, and receive two relevant built-in suggestions without any network request. Choose an action and reload; the action and offered suggestions remain.
 3. Enter a concern without matching keywords. Receive two useful general suggestions. Request alternatives without silently changing the chosen action.
 4. Mark a concern unresolved after trying an action. Its outcome is red while its separate urgency score remains visible and editable.
 5. Cross a duty-day cutoff with unanswered and unresolved concerns at scores 5 and 6, plus solved and moot concerns. Only the unfinished score-6 concerns carry forward. Yesterday's colors and notes remain intact.

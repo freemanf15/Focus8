@@ -2,7 +2,7 @@
 
 ## Current state
 
-Focus 8 has a React, TypeScript, and Vite app in `app/`. The field-test build offers eight concern positions, an equivalent accessible list, editing, urgency scores, quick reference, local saving, data recovery/reset, and offline installation. It keeps one board until explicitly cleared. Suggestions, chosen actions, outcome editing, duty-day transitions, and archive remain future work.
+Focus 8 has a React, TypeScript, and Vite app in `app/`. The field-test build offers eight concern positions, an equivalent accessible list, editing, urgency scores, quick reference, local saving, data recovery/reset, and offline installation. The current app adds separate Save/Suggest controls, persistent chosen or custom actions, outcomes/notes, read-only history, manual archiving, and duty-day transitions. Guided priority check-ins and AI remain future work.
 
 Use `npm.cmd` in PowerShell to avoid the script execution policy restriction. No policy change is needed. Node v26.15.0 and npm 11.21.3 were verified for setup. CI uses Node 26.
 
@@ -53,4 +53,14 @@ The workflow uses the setup pattern from [Vite's official GitHub Pages guide](ht
 
 ## Next product work
 
-Resume milestone 2 in [the build plan](build-plan.md): built-in keyword suggestions, randomized pairs, chosen/custom actions, outcomes, and notes. Extend the versioned storage contract as those fields are introduced. Then implement and verify duty-day transitions and history. Do not silently clear the current field-test board on a date change.
+Continue [the build plan](build-plan.md) with guided priority check-ins and optional AI boundaries, then the final full-prototype acceptance review. Built-in suggestions/actions, outcomes/notes, versioned saving, duty-day transitions, and history are implemented.
+
+## December 13 implementation update
+
+The current app adds the Save > Suggest > choose-action flow, data-driven built-in recommendations, custom actions, outcomes/notes, an indented concern/action overview, read-only 30-day history, manual archiving, and duty-day rollover. This supersedes the initial December 11 single-board field test.
+
+The stored model is now version 2 under `focus8.app.v2`. Legacy `focus8.board.v1` concerns migrate on first opening. Current-format records take precedence, preventing an older open tab from overwriting history. Storage failures remain visible and unreadable data is preserved for backup/reset. The migration cannot reconstruct dates that the old build never stored.
+
+Domain logic lives in `domain.ts`, `duty-days.ts`, and `recommendations.ts`. Suggestion content lives in `recommendation-library.ts` and follows `docs/recommendations.md`. Rendering is split into the board, editor, overview, and history view. Tests include the eight-concern journey, migration, duplicate-data protection, read-only manual history, persistence, keyboard/accessibility/layout, carry-forward boundaries, missed days, cutoff edits, and daylight-saving days. The PWA test verifies suggestions, action selection, and history while offline.
+
+Guided priority check-ins and optional AI augmentation remain unimplemented. No live AI provider is configured or required.

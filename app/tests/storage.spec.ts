@@ -14,7 +14,7 @@ test("saving failure is visible and the session stays usable", async ({
   await page
     .getByLabel("What needs your attention?")
     .fill("Keep this session available");
-  await page.getByRole("button", { name: "Add to my board" }).click();
+  await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.locator(".storage-warning")).toContainText(
     "Changes are not being saved",
   );
@@ -48,7 +48,7 @@ test("unreadable data is not overwritten and can be backed up before a confirmed
   await page
     .getByLabel("What needs your attention?")
     .fill("Do not overwrite my old data");
-  await page.getByRole("button", { name: "Add to my board" }).click();
+  await page.getByRole("button", { name: "Save", exact: true }).click();
   expect(await page.evaluate((key) => localStorage.getItem(key), key)).toBe(
     "{unreadable original",
   );
@@ -72,7 +72,7 @@ test("delete can be cancelled and confirmed deletion survives reload", async ({
   await page.goto("/");
   await page.locator(".slot").first().click();
   await page.getByLabel("What needs your attention?").fill("My saved concern");
-  await page.getByRole("button", { name: "Add to my board" }).click();
+  await page.getByRole("button", { name: "Save", exact: true }).click();
   await page
     .getByText("Storage and field-test details", { exact: true })
     .click();

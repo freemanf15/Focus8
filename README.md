@@ -4,9 +4,9 @@ A phone-friendly decision warm-up: name what is on your mind, decide what deserv
 
 ## Project status
 
-The offline field-test build is implemented in `app/` using React, TypeScript, and Vite: eight concern positions, an equivalent keyboard-accessible list, concern editing, urgency scores, quick reference, versioned local saving, recovery/reset, and installable offline support. Saved concerns survive reloads and stay on this device. This build keeps one board until cleared; suggestions, actions, outcome editing, duty-day transitions, archive, and AI remain future work. Product documents define the complete prototype. The original project brief remains in the local workspace at `docs/reference/Focus8_Project_Brief.docx`.
+The offline prototype in `app/` supports eight concern blocks, separate Save and Suggest buttons, two relevant built-in suggestions, user-chosen or custom actions, and an overview with each action indented beneath its concern. It saves locally, migrates earlier phone data, supports outcomes and notes, keeps 30-day read-only history, and carries unfinished high-urgency concerns across configurable duty days. Manual archiving frees a block without losing history. Guided priority check-ins and optional AI remain future work. Product documents define the complete prototype. The original project brief remains in the local workspace at `docs/reference/Focus8_Project_Brief.docx`.
 
-The product decisions were settled in the December 10, 2026 interview. The user accepted the proposed answers to questions 1â€“6 and 8. For question 7, the user specified a programmed recommendation library triggered by concern keywords, with randomized relevant suggestions and optional AI augmentation using app context.
+The product decisions were settled in the December 10, 2026 interview. The user accepted the proposed answers to questions 1-6 and 8. For question 7, the user specified a programmed recommendation library triggered by concern keywords, with randomized relevant suggestions and optional AI augmentation using app context.
 
 ## Start here
 

@@ -1,23 +1,33 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-test("adding concerns works without the secure-context UUID API", async ({ page }) => {
+test("adding concerns works without the secure-context UUID API", async ({
+  page,
+}) => {
   await page.addInitScript(() => {
     Object.defineProperty(crypto, "randomUUID", { value: undefined });
   });
   await page.goto("/");
   await page.locator(".slot").first().click();
-  await page.getByLabel("What needs your attention?").fill("boss meeting about changing rules");
+  await page
+    .getByLabel("What needs your attention?")
+    .fill("boss meeting about changing rules");
   await page.getByRole("slider", { name: "Urgency" }).fill("7");
-  await page.getByRole("button", { name: "Add to my board" }).click();
+  await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.getByRole("alert")).toHaveCount(0);
-  await expect(page.locator(".slot").first()).toContainText("boss meeting about changing rules");
+  await expect(page.locator(".slot").first()).toContainText(
+    "boss meeting about changing rules",
+  );
   await expect(page.locator(".slot").first()).toContainText("Urgency 7");
-  await expect(page.locator(".section-heading")).toContainText("1 / 8 occupied");
+  await expect(page.locator(".section-heading")).toContainText(
+    "1 / 8 occupied",
+  );
   await page.locator(".slot").nth(1).click();
   await page.getByLabel("What needs your attention?").fill("Another concern");
-  await page.getByRole("button", { name: "Add to my board" }).click();
-  await expect(page.locator(".section-heading")).toContainText("2 / 8 occupied");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(page.locator(".section-heading")).toContainText(
+    "2 / 8 occupied",
+  );
 });
 
 test("eight concerns, editable priority, separate outcomes and keyboard journey", async ({
@@ -44,7 +54,7 @@ test("eight concerns, editable priority, separate outcomes and keyboard journey"
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("ArrowRight");
-  await page.keyboard.press("Tab");
+  await page.getByRole("button", { name: "Save", exact: true }).focus();
   await page.keyboard.press("Enter");
   await expect(page.locator(".slot").first()).toContainText("Urgency 7");
   await expect(page.locator(".slot").first()).toContainText(
@@ -55,7 +65,7 @@ test("eight concerns, editable priority, separate outcomes and keyboard journey"
     await page
       .getByLabel("What needs your attention?")
       .fill(`Concern ${i + 1}`);
-    await page.getByRole("button", { name: "Add to my board" }).click();
+    await page.getByRole("button", { name: "Save", exact: true }).click();
   }
   await expect(page.locator(".slot")).toHaveCount(8);
   await expect(page.locator(".capacity")).toContainText(
@@ -64,7 +74,7 @@ test("eight concerns, editable priority, separate outcomes and keyboard journey"
   await expect(page.locator(".quick-reference li")).toHaveCount(8);
   await page.locator(".slot").first().click();
   await page.getByLabel("What needs your attention?").fill("A clearer concern");
-  await page.getByRole("button", { name: "Save changes" }).click();
+  await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.locator(".quick-reference")).toContainText(
     "A clearer concern",
   );
@@ -75,7 +85,9 @@ test("eight concerns, editable priority, separate outcomes and keyboard journey"
   await expect(page.locator(".section-heading")).toContainText(
     "8 / 8 occupied",
   );
-  await expect(page.locator(".slot").first()).toContainText("A clearer concern");
+  await expect(page.locator(".slot").first()).toContainText(
+    "A clearer concern",
+  );
 });
 
 for (const width of [320, 768, 1024, 1440]) {
@@ -86,7 +98,7 @@ for (const width of [320, 768, 1024, 1440]) {
     await page
       .getByLabel("What needs your attention?")
       .fill("A long concern ".repeat(35));
-    await page.getByRole("button", { name: "Add to my board" }).click();
+    await page.getByRole("button", { name: "Save", exact: true }).click();
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,

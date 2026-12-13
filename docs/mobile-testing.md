@@ -13,7 +13,7 @@ On iPhone, open the HTTPS address in Safari and use **Share > Add to Home Screen
 
 Concerns stay in browser storage on this device and URL. The old Wi-Fi preview's entries do not automatically transfer to the published address. They are not uploaded to GitHub. Clearing browser/site data removes them. Save after editing. Updates are offered explicitly and do not automatically reload an open draft.
 
-The current build keeps one saved board with eight positions. Suggestions, actions, editable outcomes, manual archiving, calendar history, and duty-day rollover are not implemented yet. The full journey checklist later in this guide is for future prototype milestones.
+The current build supports Save/Suggest/choose, a paired concern/action overview, outcomes and notes, manual archiving, 30-day history, and duty-day rollover. Guided priority check-ins and optional AI remain future work. The full journey checklist later in this guide includes those future milestones.
 
 Use **Storage and field-test details > Delete all my data** for a confirmed reset. A save failure appears visibly; unreadable saved data can be downloaded before resetting and is never silently overwritten.
 
@@ -85,3 +85,16 @@ If the prototype is a static Vite build, you can host it on an HTTPS service suc
 If the built app also uses a separate server for live AI, deploy that server separately for end-to-end AI testing. The static build is enough to test the core board and built-in suggestions.
 
 [Netlify manual deployment instructions](https://docs.netlify.com/manage/projects/add-new-project/#use-drag-and-drop-to-publish) · [Vite static deployment guide](https://vite.dev/guide/static-deploy.html)
+
+## December 13 update: Save, Suggest, and history
+
+1. Tap any numbered block, enter a concern and urgency, then tap **Save**.
+2. Tap **Suggest** to get two relevant built-in options. Tap the option you choose, or write your own action and select **Use my action**.
+3. Use **Next empty block** to continue. Once all eight actions are chosen, the overview opens with each action indented beneath its numbered concern. You can review that overview at any time.
+4. Use **Archive / 30-day history** at the very bottom for saved daily entries. To make room on a full board, open a concern and use **Archive this concern**. Its chosen action and actual outcome stay in history.
+
+Existing phone concerns migrate without losing their text, urgency, or identity. The older test build did not record daily snapshots, so historical dates cannot be reconstructed. History starts with this update. Do not delete site data to update the app; that would remove your concerns and history.
+
+When the installed app offers **Update app** near **On this device**, save current edits before updating. If no update appears, connect to the internet, close Focus 8, and reopen it. Look for **SAVE � SUGGEST � CHOOSE** at the top of the updated version.
+
+At the configured local cutoff, the old board is archived and unfinished concerns scored 6-10 continue on the current day. Current-day entries start unanswered and retain the chosen action; prior outcomes and notes stay in history. Change the cutoff under **Storage and field-test details**. The current boundary is shown and stays unchanged when editing the setting.

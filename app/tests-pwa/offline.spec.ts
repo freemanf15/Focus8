@@ -21,7 +21,7 @@ test("GitHub Pages build installs an offline cache, reopens and saves without a 
   await page.locator(".slot").first().click();
   await page.getByLabel("What needs your attention?").fill("Phone field test");
   await page.getByRole("slider").fill("7");
-  await page.getByRole("button", { name: "Add to my board" }).click();
+  await page.getByRole("button", { name: "Save", exact: true }).click();
   await page.reload();
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
   await context.setOffline(true);
@@ -47,11 +47,30 @@ test("GitHub Pages build installs an offline cache, reopens and saves without a 
   await reopened
     .getByLabel("What needs your attention?")
     .fill("Edited while offline");
-  await reopened.getByRole("button", { name: "Save changes" }).click();
+  await reopened.getByRole("button", { name: "Save", exact: true }).click();
   await reopened.reload();
   await expect(reopened.locator(".slot").first()).toContainText(
     "Edited while offline",
   );
+  await reopened.locator(".slot").first().click();
+  await reopened.getByRole("button", { name: "Suggest", exact: true }).click();
+  await expect(reopened.locator(".suggestion-option")).toHaveCount(2);
+  const action = await reopened
+    .locator(".suggestion-option > span")
+    .first()
+    .textContent();
+  await reopened.locator(".suggestion-option").first().click();
+  await reopened.reload();
+  await expect(
+    reopened.locator(".quick-reference .overview-action").first(),
+  ).toContainText(action!);
+  await reopened.locator(".slot").first().click();
+  reopened.once("dialog", (dialog) => dialog.accept());
+  await reopened.getByRole("button", { name: "Archive this concern" }).click();
+  await reopened
+    .getByRole("link", { name: "Archive / 30-day history" })
+    .click();
+  await expect(reopened.locator(".history-entries")).toContainText(action!);
   await expect(
     reopened.getByRole("link", { name: "focus8 home" }),
   ).toHaveAttribute("href", "/Focus8/");
