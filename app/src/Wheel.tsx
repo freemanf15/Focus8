@@ -1,4 +1,12 @@
 import type { Board } from "./domain";
+
+const urgencyColors = [
+  { score: 6, light: "#a54c1f", dark: "#733514" },
+  { score: 7, light: "#a74022", dark: "#762c19" },
+  { score: 8, light: "#9d3328", dark: "#6a241f" },
+  { score: 9, light: "#8e2730", dark: "#5d1b23" },
+  { score: 10, light: "#701d2b", dark: "#3d101a" },
+];
 export function Wheel({
   board,
   selected,
@@ -16,6 +24,19 @@ export function Wheel({
       aria-label="Eight concern positions. Use the concern list below to edit."
     >
       <defs>
+        {urgencyColors.map(({ score, light, dark }) => (
+          <linearGradient
+            key={score}
+            id={`urgency-${score}`}
+            x1="0"
+            y1="0"
+            x2="1"
+            y2="1"
+          >
+            <stop stopColor={light} />
+            <stop offset="1" stopColor={dark} />
+          </linearGradient>
+        ))}
         <linearGradient id="gunmetal" x1="0" y1="0" x2="1" y2="1">
           <stop stopColor="#3a3e44" />
           <stop offset=".38" stopColor="#1e2126" />
@@ -46,7 +67,7 @@ export function Wheel({
         return (
           <g
             key={i}
-            className={`wedge ${selected === i ? "selected" : ""} ${concern ? "occupied" : ""}`}
+            className={`wedge ${selected === i ? "selected" : ""} ${concern ? "occupied" : ""} ${concern && concern.score >= 6 ? `high-urgency urgency-${concern.score}` : ""}`}
             onClick={() => onSelect(i)}
             aria-hidden="true"
           >

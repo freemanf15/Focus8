@@ -1073,3 +1073,23 @@ footer {
     gap: 8px;
   }
 }
+
+/* Saved urgency colors remain visible during selection and hover. */
+.wedge.urgency-6 path {
+  fill: url(#urgency-6);
+}
+.wedge.urgency-7 path {
+  fill: url(#urgency-7);
+}
+.wedge.urgency-8 path {
+  fill: url(#urgency-8);
+}
+.wedge.urgency-9 path {
+  fill: url(#urgency-9);
+}
+.wedge.urgency-10 path {
+  fill: url(#urgency-10);
+}
+.wedge.high-urgency text {
+  fill: #fffdf4;
+}

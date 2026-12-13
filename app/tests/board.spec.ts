@@ -111,3 +111,44 @@ for (const width of [320, 768, 1024, 1440]) {
     });
   });
 }
+
+test("saved urgency colors the whole wedge at 6 through 10 and clears below 6", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.locator(".slot").first().click();
+  await page
+    .getByLabel("What needs your attention?")
+    .fill("A concern needing attention");
+  const wedge = page.locator(".wedge").first();
+  for (const score of [5, 6, 7, 8, 9, 10, 5]) {
+    await page.getByRole("slider", { name: "Urgency" }).fill(String(score));
+    await page.getByRole("button", { name: "Save", exact: true }).click();
+    if (score >= 6) {
+      await expect(wedge).toHaveClass(new RegExp(`urgency-${score}`));
+      await expect(wedge.locator("path")).toHaveCSS(
+        "fill",
+        new RegExp(`urgency-${score}`),
+      );
+      await wedge.hover();
+      await expect(wedge.locator("path")).toHaveCSS(
+        "fill",
+        new RegExp(`urgency-${score}`),
+      );
+      await page.getByRole("button", { name: "Back to board" }).click();
+      await expect(wedge.locator("path")).toHaveCSS(
+        "fill",
+        new RegExp(`urgency-${score}`),
+      );
+      await page.reload();
+      await expect(page.locator(".wedge").first().locator("path")).toHaveCSS(
+        "fill",
+        new RegExp(`urgency-${score}`),
+      );
+      await page.locator(".slot").first().click();
+    } else {
+      await expect(wedge).not.toHaveClass(/high-urgency/);
+      await expect(wedge.locator("path")).not.toHaveCSS("fill", /urgency-/);
+    }
+  }
+});

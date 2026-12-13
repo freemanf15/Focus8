@@ -13,3 +13,7 @@ Use case: photorealistic-natural. Asset type: static website background texture,
 ## Validation
 
 Five Playwright browser checks passed, including the keyboard concern journey, accessibility scan, and layouts at 320, 768, 1024, and 1440 pixels. Lint and production build passed. Desktop and phone screenshots were visually inspected.
+
+## December 13 wedge urgency update
+
+Saved urgency 6-10 colors the entire wedge, progressing from burnt orange through dark red with a satin gradient. Selecting a high-urgency wedge keeps that fill and uses the gold outline for selection. Lowering the saved score below 6 restores the usual gunmetal/selected-gold treatment. Score labels remain visible separately from outcome labels and colors.
